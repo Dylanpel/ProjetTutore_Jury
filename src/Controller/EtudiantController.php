@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Etudiant;
+use App\Calcul\CalculateurGroupe;
+use App\Calcul\CalculateurUe;
 use App\Repository\EtudiantRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -57,11 +59,23 @@ final class EtudiantController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_etudiant_show', methods: ['GET'])]
-    public function show(Etudiant $etudiant): Response
+    public function show(Etudiant $etudiant, CalculateurGroupe $calculateurGroupe, CalculateurUe $calculateurUe): Response
     {
         $deleteToken = $this->container->get('security.csrf.token_manager')->getToken('delete' . $etudiant->getId())->getValue();
 
-        $etudiantData = ["id"=>$etudiant->getId(), "numero"=>$etudiant->getNumero(), "nom"=>$etudiant->getNom(), "prenom"=>$etudiant->getPrenom(), "remarque"=>$etudiant->getRemarque(), "deleteToken"=>$deleteToken];
+        $resultatUe = [];
+        foreach($etudiant->getNoteUes() as $noteUe) {
+            $resultat = $calculateurUe->calculerUe($noteUe);
+
+            $resultatUe[] = [
+                'nom' => $noteUe->getUe()->getNom(),
+                'ects' => $noteUe->getUe()->getEcts(),
+                'moyenne' => $resultat->moyenne,
+                'estComplet' => $resultat->estComplet
+            ];
+        }
+
+        $etudiantData = ["id"=>$etudiant->getId(), "numero"=>$etudiant->getNumero(), "nom"=>$etudiant->getNom(), "prenom"=>$etudiant->getPrenom(), "remarque"=>$etudiant->getRemarque(), "deleteToken"=>$deleteToken, 'resultatUe'=>$resultatUe];
 
         return $this->render('etudiant/show.html.twig', [
             'etudiantData' => $etudiantData
