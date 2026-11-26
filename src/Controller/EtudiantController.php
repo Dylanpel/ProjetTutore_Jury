@@ -75,7 +75,21 @@ final class EtudiantController extends AbstractController
             ];
         }
 
-        $etudiantData = ["id"=>$etudiant->getId(), "numero"=>$etudiant->getNumero(), "nom"=>$etudiant->getNom(), "prenom"=>$etudiant->getPrenom(), "remarque"=>$etudiant->getRemarque(), "deleteToken"=>$deleteToken, 'resultatUe'=>$resultatUe];
+        $resultatGroupe = [];
+        foreach($etudiant->getNoteGroupes() as $noteGroupe) {
+            $resultat = $calculateurGroupe->calculerGroupe($noteGroupe);
+
+            $resultatGroupe[] = [
+                'nom' => $noteGroupe->getGroupe()->getNom(),
+                'type' => $noteGroupe->getGroupe()->getType(),
+                'ects' => $noteGroupe->getGroupe()->getEcts(),
+                'parent' => $noteGroupe->getGroupe()->getParent()?->getNom(),
+                'moyenne' => $resultat->moyenne,
+                'estComplet' => $resultat->estComplet
+            ];
+        }
+
+        $etudiantData = ["id"=>$etudiant->getId(), "numero"=>$etudiant->getNumero(), "nom"=>$etudiant->getNom(), "prenom"=>$etudiant->getPrenom(), "remarque"=>$etudiant->getRemarque(), "deleteToken"=>$deleteToken, 'resultatUe'=>$resultatUe, "resultatGroupe"=>$resultatGroupe];
 
         return $this->render('etudiant/show.html.twig', [
             'etudiantData' => $etudiantData

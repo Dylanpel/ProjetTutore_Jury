@@ -67,6 +67,37 @@ export default function EtudiantShow( { etudiant }) {
                                 :
                                     <p>Aucune note pour cet étudiant</p>   
                                 }
+
+                                <p className="ms-4 pt-3 fw-semibold">Groupe</p>
+
+                                {etudiant.resultatGroupe.length ? 
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Groupe</th>
+                                                <th>Type</th>
+                                                <th>Parent</th>
+                                                <th>Moyenne</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {etudiant.resultatGroupe.map(groupe => (
+                                                <tr key={groupe.nom}>
+                                                    <td>{groupe.nom}</td>
+                                                    <td>
+                                                        {groupe.type === 'obligatoire' ? 'Obligatoire' : `Option (${groupe.ects} ECTS à choisir)`}
+                                                    </td>
+                                                    <td>{groupe.parent || '-'}</td>
+                                                    <td>
+                                                        {groupe.estComplet ? groupe.moyenne.toFixed(2) : <span className="badge bg-warning">Incomplet</span>}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                :
+                                    <p>Aucune note pour cet étudiant</p>   
+                                }
                                 
                             </div>
                         </div>
