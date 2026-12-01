@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: NoteUeRepository::class)]
+#[ORM\UniqueConstraint(name: 'etudiant_ue_unique', fields: ['etudiant', 'ue'])]
 class NoteUe
 {
     #[ORM\Id]
@@ -18,7 +19,7 @@ class NoteUe
     private ?float $note = null;
 
     #[ORM\Column]
-    private ?bool $neutralisNoteMini = null;
+    private ?bool $neutraliseNoteMini = null;
 
     #[ORM\Column(nullable: true)]
     private ?float $pointsJury = null;
@@ -26,7 +27,7 @@ class NoteUe
     #[ORM\Column]
     private ?bool $isDispense = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $remarque = null;
 
     #[ORM\ManyToOne(inversedBy: 'noteUes')]
@@ -54,14 +55,14 @@ class NoteUe
         return $this;
     }
 
-    public function isNeutralisNoteMini(): ?bool
+    public function isNeutraliseNoteMini(): ?bool
     {
-        return $this->neutralisNoteMini;
+        return $this->neutraliseNoteMini;
     }
 
-    public function setNeutralisNoteMini(bool $neutralisNoteMini): static
+    public function setNeutraliseNoteMini(bool $neutraliseNoteMini): static
     {
-        $this->neutralisNoteMini = $neutralisNoteMini;
+        $this->neutraliseNoteMini = $neutraliseNoteMini;
 
         return $this;
     }

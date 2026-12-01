@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+    <div
+        id="login-root"
+        data-props="{{ {
+            error: error ? error.messageKey|trans(error.messageData, 'security') : null,
+            lastUsername: last_username,
+            csrfToken: csrf_token('authenticate')
+        }|json_encode|e('html_attr') }}"
+    ></div>
+{% endblock %}
