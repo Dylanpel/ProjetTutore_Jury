@@ -37,6 +37,74 @@ export default function EtudiantShow( { etudiant }) {
                 </div>
             </div>
 
+            <div className="container py-4">
+                <div className="row g-3 mb-4">
+                    <div className="col-md-12">
+                        <div className="card rounded border border-white h-100">
+                            <div className="card-title ms-4 pt-3 fw-semibold">Résultats</div>
+                            <div className="card-body">
+                                {etudiant.resultatUe.length ? 
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>UE</th>
+                                                <th>ECTS</th>
+                                                <th>Moyenne</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {etudiant.resultatUe.map(ue => (
+                                                <tr key={ue.nom}>
+                                                    <td>{ue.nom}</td>
+                                                    <td>{ue.ects}</td>
+                                                    <td>
+                                                        {ue.estComplet ? ue.moyenne.toFixed(2) : <span className="badge bg-warning">Incomplet</span>}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                :
+                                    <p>Aucune note pour cet étudiant</p>   
+                                }
+
+                                <p className="ms-4 pt-3 fw-semibold">Groupe</p>
+
+                                {etudiant.resultatGroupe.length ? 
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Groupe</th>
+                                                <th>Type</th>
+                                                <th>Parent</th>
+                                                <th>Moyenne</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {etudiant.resultatGroupe.map(groupe => (
+                                                <tr key={groupe.nom}>
+                                                    <td>{groupe.nom}</td>
+                                                    <td>
+                                                        {groupe.type === 'obligatoire' ? 'Obligatoire' : `Option (${groupe.ects} ECTS à choisir)`}
+                                                    </td>
+                                                    <td>{groupe.parent || '-'}</td>
+                                                    <td>
+                                                        {groupe.estComplet ? groupe.moyenne.toFixed(2) : <span className="badge bg-warning">Incomplet</span>}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                :
+                                    <p>Aucune note pour cet étudiant</p>   
+                                }
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div className="container p-0">
                 <div className="row g-2">
                     <div className="col-md-12">
