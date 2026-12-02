@@ -98,7 +98,78 @@ export default function EtudiantShow( { etudiant }) {
                                 :
                                     <p>Aucune note pour cet étudiant</p>   
                                 }
-                                
+
+                                <p className="ms-4 pt-3 fw-semibold">Divisions</p>
+
+                                {etudiant.resultatDivision.length ?
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Division</th>
+                                                <th>Moyenne</th>
+                                                <th>Seuil</th>
+                                                <th>Résultat</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {etudiant.resultatDivision.map(division => (
+                                                <tr key={division.nom}>
+                                                    <td>{division.nom}</td>
+                                                    <td>
+                                                        {division.estComplet ? division.moyenne.toFixed(2) : <span className="badge bg-warning">Incomplet</span>}
+                                                    </td>
+                                                    <td>{division.moyenneValidation}</td>
+                                                    <td>
+                                                        {!division.estComplet
+                                                            ? '-'
+                                                            : division.estValide
+                                                                ? <span className="badge bg-success">Validée</span>
+                                                                : <span className="badge bg-danger">Non validée</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                :
+                                    <p>Aucune note pour cet étudiant</p>
+                                }
+
+                                <p className="ms-4 pt-3 fw-semibold">Année</p>
+
+                                {etudiant.resultatAnnee.length ?
+                                    <table className="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Année</th>
+                                                <th>Moyenne</th>
+                                                <th>Seuil</th>
+                                                <th>Résultat</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {etudiant.resultatAnnee.map(annee => (
+                                                <tr key={annee.nom}>
+                                                    <td>{annee.nom}</td>
+                                                    <td>
+                                                        {annee.estComplet ? annee.moyenne.toFixed(2) : <span className="badge bg-warning">Incomplet</span>}
+                                                    </td>
+                                                    <td>{annee.moyenneValidation}</td>
+                                                    <td>
+                                                        {!annee.estComplet
+                                                            ? '-'
+                                                            : annee.estValide
+                                                                ? <span className="badge bg-success">Validée</span>
+                                                                : <span className="badge bg-danger">Non validée</span>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                :
+                                    <p>Aucune note pour cet étudiant</p>
+                                }
                             </div>
                         </div>
                     </div>
