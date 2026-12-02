@@ -64,7 +64,18 @@ final class EtudiantController extends AbstractController
 
         $releve = $releveNotes->construireReleve($etudiant);
 
-        $etudiantData = ["id"=>$etudiant->getId(), "numero"=>$etudiant->getNumero(), "nom"=>$etudiant->getNom(), "prenom"=>$etudiant->getPrenom(), "remarque"=>$etudiant->getRemarque(), "deleteToken"=>$deleteToken, 'resultatUe'=>$releve['resultatUe'], "resultatGroupe"=>$releve['resultatGroupe']];
+        $etudiantData = [
+            'id' => $etudiant->getId(),
+            'numero' => $etudiant->getNumero(),
+            'nom' => $etudiant->getNom(),
+            'prenom' => $etudiant->getPrenom(),
+            'remarque' => $etudiant->getRemarque(),
+            'deleteToken' => $deleteToken,
+            'resultatUe' => $releve['resultatUe'],
+            'resultatGroupe' => $releve['resultatGroupe'],
+            'resultatDivision' => $releve['resultatDivision'],
+            'resultatAnnee' => $releve['resultatAnnee']
+        ];
 
         return $this->render('etudiant/show.html.twig', [
             'etudiantData' => $etudiantData
